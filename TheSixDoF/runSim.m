@@ -106,7 +106,7 @@ if ~isempty(simOut)
     q_flight = 0.5 * rho_isa .* speeds.^2;
     [maxQ, maxQIdx] = max(q_flight);
     simOut.maxQ = maxQ;
-    rho_at_maxQ = rho_isa(simOut.maxqIndex);
+    rho_at_maxQ = rho_isa(maxQIdx);
     simOut.rho_at_maxQ = rho_at_maxQ;
     AoA_at_maxQ = simOut.AoA(maxQIdx);
     simOut.aoa_at_maxQ = AoA_at_maxQ;
