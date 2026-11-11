@@ -1,4 +1,3 @@
-# Accessed: 2026-09-21_23-15-42 (format: YYYY-MM-DD_HH-MM-SS),  Accessed by: Vehicle_Level/vehicle_main.py
 parameter_name,value
 yield_FoS,1.5
 ultimate_FoS,2.0
@@ -54,8 +53,8 @@ engine_length,0.2585466
 injector_length,0.025654
 lower_length,0.508
 tank_bulkhead_length,0.030987999999999998
-mid_length,0.2032
-upper_length,0.8382
+mid_length,0.254
+upper_length,0.9398
 recovery_bay_length,0.762
 nosecone_length,0.381
 COPV_volume,0.003
@@ -86,13 +85,13 @@ six_DoF_max_Q_horizontal_velocity,
 six_DoF_apogee_horizontal_velocity,
 six_DoF_total_impulse,
 six_DoF_estimated_apogee,
-wet_mass,47.51553774058722
-dry_mass,43.89414993098722
-total_length,3.3687766000000003
-dry_COM_location_from_bottom,1.240166462505326
-dry_COM_location_from_top,2.1286101374946744
-wet_COM_location_from_bottom,1.2294347687352785
-wet_COM_location_from_top,2.139341831264722
+wet_mass,47.957099026819485
+dry_mass,44.33571121721948
+total_length,3.5211765999999995
+dry_COM_location_from_bottom,1.2940371084301912
+dry_COM_location_from_top,2.227139491569808
+wet_COM_location_from_bottom,1.2813263921570028
+wet_COM_location_from_top,2.2398502078429967
 upper_strut_max_load,
 mid_strut_max_load,
 lower_strut_max_load,
