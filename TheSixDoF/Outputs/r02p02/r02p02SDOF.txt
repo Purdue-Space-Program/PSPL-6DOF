@@ -1,79 +1,79 @@
 r02p02 SDOF
-Generated: 2026-10-25 16:22
+Generated: 2026-11-17 20:48
 
 Inputs:
-Velocity m/s: 628.622 (2062.41 ft/s)
-Mach: 1.97803
-Acceleration at Max Q [g]: 3.81086
+Velocity m/s: 627.104 (2057.43 ft/s)
+Mach: 1.99712
+Acceleration at Max Q [g]: 3.80135
 Max Q CD: 0.464351
-Rho: 0.604663
-Angle of attack [deg]: 2.48392
+Rho: 0.616973
+Angle of attack [deg]: 2.48992
 
 Vehicle Parameters:
-Total Length: 244.49 in
-Total Mass: 219.60 lbs
-COM Location: 153.34 in
+Total Length: 260.04 in
+Total Mass: 248.80 lbs
+COM Location: 160.87 in
 CP Location: 179.10 in
-Stability Margin: 2.91 cal
+Stability Margin: 2.06 cal
 
-Max Shear: 97.02 lbf
-Max Bending Moment: 197.58 ft-lbs
-Vertical Acceleration: 3.81 Gs
-Lateral Acceleration: 36.20 ft/s^2
-Rotational Acceleration: 1.26 rad/s^2
-AOA: 2.48 deg
+Max Shear: 103.73 lbf
+Max Bending Moment: 253.52 ft-lbs
+Vertical Acceleration: 3.80 Gs
+Lateral Acceleration: 32.11 ft/s^2
+Rotational Acceleration: 1.34 rad/s^2
+AOA: 2.49 deg
 --------------
 Nose Cone Bottom:
-Distance from aft: 209.65 in
-Axial: 868.81 lbf
-Shear: -40.81 lbf
-Bending Moment 61.56 ft-lbs
+Distance from aft: 225.00 in
+Axial: 759.80 lbf
+Shear: -44.55 lbf
+Bending Moment 67.83 ft-lbs
 --------------
 Rec Bay Bottom:
-Distance from aft: 181.10 in
-Axial: 926.43 lbf
-Shear: -28.95 lbf
-Bending Moment 144.88 ft-lbs
+Distance from aft: 196.46 in
+Axial: 817.26 lbf
+Shear: -35.34 lbf
+Bending Moment 163.19 ft-lbs
 --------------
 He Tube Bottom:
-Distance from aft: 158.66 in
-Axial: 988.25 lbf
-Shear: -14.95 lbf
-Bending Moment 186.34 ft-lbs
+Distance from aft: 173.82 in
+Axial: 879.08 lbf
+Shear: -23.93 lbf
+Bending Moment 219.46 ft-lbs
 --------------
 Upper Bottom:
-Distance from aft: 139.17 in
-Axial: 1056.55 lbf
-Shear: 1.76 lbf
-Bending Moment 197.45 ft-lbs
+Distance from aft: 154.33 in
+Axial: 947.35 lbf
+Shear: -10.10 lbf
+Bending Moment 247.42 ft-lbs
 --------------
 Lox Tank Bottom:
-Distance from aft: 103.15 in
-Axial: 1132.22 lbf
-Shear: 22.28 lbf
-Bending Moment 161.71 ft-lbs
+Distance from aft: 116.34 in
+Axial: 1071.59 lbf
+Shear: 18.25 lbf
+Bending Moment 235.86 ft-lbs
 --------------
 Mid Bottom:
-Distance from aft: 83.07 in
-Axial: 1201.23 lbf
-Shear: 42.38 lbf
-Bending Moment 108.14 ft-lbs
+Distance from aft: 96.85 in
+Axial: 1140.01 lbf
+Shear: 35.72 lbf
+Bending Moment 192.36 ft-lbs
 --------------
 Fuel Tank Bottom:
 Distance from aft: 49.02 in
-Axial: 1268.68 lbf
-Shear: 64.04 lbf
-Bending Moment -42.46 ft-lbs
+Axial: 1269.26 lbf
+Shear: 72.98 lbf
+Bending Moment -22.25 ft-lbs
 --------------
 Fin Can Bottom:
 Distance from aft: 10.04 in
-Axial: 1497.33 lbf
-Shear: -49.67 lbf
-Bending Moment -21.49 ft-lbs
+Axial: 1497.34 lbf
+Shear: -46.80 lbf
+Bending Moment -20.26 ft-lbs
 --------------
 Engine Bottom:
 Distance from aft: 0.20 in
 Axial: -1.00 lbf
-Shear: -1.00 lbf
+Shear: -0.94 lbf
 Bending Moment -0.02 ft-lbs
 --------------

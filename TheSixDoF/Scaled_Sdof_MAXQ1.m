@@ -13,9 +13,9 @@ nose = [36, 20]; % [in, lbs]
 rec = [28.5, 15];
 heTube = [22.5, 16.3]; % [in, lbs]
 midAirframe = [19.5, 18]; % [in, lbs]
-LoxTnk = [36, 19.6]; % [in, lbs]
-mid = [20, 18];
-FuelTnk = [34 17.7]; % [in, lbs]  
+LoxTnk = [cfgs(r).loxLen, cfgs(r).loxShellMass]; % [in, lbs]
+mid = [19.5, 18];
+FuelTnk = [cfgs(r).ethLen cfgs(r).ethShellMass]; % [in, lbs]  
 fincan = [39 60]; % [in, lbs]
 engine = [10, 35]; % [in, lbs]
 
@@ -241,7 +241,9 @@ rotTorq =  convlength(convforce(rotTorq, "N", "lbf"), "m", "ft"); % [lbf/ft]
 %% DISPLAY OUTPUTS
 outDir = 'Outputs';
 if ~isfolder(outDir); mkdir(outDir); end
-outPath = fullfile(outDir, char(rocket.Name) + "SDOF.txt");
+outFolderDir = fullfile(outDir, char(rocket.Name));
+if ~isfolder(outFolderDir); mkdir(outFolderDir); end
+outPath = fullfile(outFolderDir, char(rocket.Name) + "SDOF.txt");
 
 fid = fopen(outPath, 'w');
 fprintf(fid, '%s\n', rocket.Name + " SDOF");
@@ -274,10 +276,14 @@ fprintf(fid, "\nVehicle Parameters:\nTotal Length: %.2f in\nTotal Mass: %.2f lbs
 
  %fprintf("\nRotational Torq: %f lbf-ft\n", rotTorq)
 
-grapherPSP(21, "Internal Shear Force Along Vehicle Length at Burnout", Lengths, Shear, "Distance from Aft [in]", "Shear Force [lbf]")
+ writematrix([Lengths; Shear]', fullfile(outFolderDir, char(rocket.Name) + "_Shear.csv"));
+ writematrix([Lengths; Bending]', fullfile(outFolderDir, char(rocket.Name) + "_Bending.csv"));
+ writematrix([FcLengths; Fc]', fullfile(outFolderDir, char(rocket.Name) + "_Axial.csv"));
 
-grapherPSP(22, "Internal Bending Moment Along Vehicle Length at Burnout", Lengths, Bending, "Distance from Aft [in]", "Bending Moment [ft-lb]")
+grapherPSP(1001, "Internal Shear Force Along Vehicle Length at Burnout", Lengths, Shear, "Distance from Aft [in]", "Shear Force [lbf]")
 
-grapherPSP(23, "Axial Compressive Force Along Vehicle Length at Burnout", FcLengths, Fc, "Distance from Aft [in]", "Compressive Force [lbf]")
+grapherPSP(1002, "Internal Bending Moment Along Vehicle Length at Burnout", Lengths, Bending, "Distance from Aft [in]", "Bending Moment [ft-lb]")
+
+grapherPSP(1003, "Axial Compressive Force Along Vehicle Length at Burnout", FcLengths, Fc, "Distance from Aft [in]", "Compressive Force [lbf]")
  
-grapherPSP(24, "Mass Distribution Along Vehicle Length at Burnout", Lengths, aftZero, "Distance from Aft [in]", "Linear Density [lbs/in]")
+grapherPSP(1004, "Mass Distribution Along Vehicle Length at Burnout", Lengths, aftZero, "Distance from Aft [in]", "Linear Density [lbs/in]")

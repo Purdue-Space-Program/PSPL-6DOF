@@ -66,7 +66,9 @@ end
 %% ── Write output ─────────────────────────────────────────────────────────
 outDir = 'Outputs';
 if ~isfolder(outDir); mkdir(outDir); end
-outPath = fullfile(outDir, char(rocket.Name) + ".txt");
+outFolderDir = fullfile(outDir, char(rocket.Name));
+if ~isfolder(outFolderDir); mkdir(outFolderDir); end
+outPath = fullfile(outFolderDir, char(rocket.Name) + ".txt");
 
 fid = fopen(outPath, 'w');
 fprintf(fid, '%s\n', rocket.Name);
@@ -113,14 +115,61 @@ if ~isempty(simOut)
     t_maxQ      = simOut.time(maxQIdx);
     accel_at_maxQ = vecnorm(simOut.accel(maxQIdx - 1,:));
     %maxqAccelBody = RotationMatrix(simOut.accel(maxQIdx - 1).', simOut.quat(maxQIdx - 1).', 0);
+    % Begin Random plots
     disp("here");
     disp([0 1 2]);
     disp(simOut.quat(maxQIdx - 1));
+
     simOut.accel_at_maxQ = accel_at_maxQ;
-    figure(100)
+    fh = figure; fh.Name = 'AccelerationComponents'; simOut.figHandles{end+1} = fh;
     plot(simOut.time, simOut.accel)
-    xlabel("Time [s]")
-    ylabel("Acceleration (m/s^2)")
+    grid on
+    xlabel("Time [s]"); ylabel("Acceleration (m/s^2)")
+    title("Acceleration Components vs Time")
+    legend("x-acceleration", "y-acceleration", "z-acceleration")
+
+    fh = figure; fh.Name = 'AccelerationMagnitude'; simOut.figHandles{end+1} = fh;
+    plot(simOut.time, vecnorm(simOut.accel, 2, 2) / 9.81)
+    grid on
+    xlabel("Time [s]"); ylabel("Acceleration [g]")
+    title("Acceleration (magnitude) vs time")
+    
+    fh = figure; fh.Name = 'DynamicPressure'; simOut.figHandles{end+1} = fh;
+    plot(simOut.time, q_flight)
+    title("Dynamic Pressure vs time")
+    xlabel("Time [s]"); ylabel("Dynamic pressure [Pa]")
+    grid on
+
+    fh = figure; fh.Name = 'AirDensity'; simOut.figHandles{end+1} = fh;
+    plot(simOut.time, rho_isa)
+    xlabel("Time [s]"); ylabel("Air density [kg/m^3]")
+    title("Air Density vs Time")
+    grid on
+    
+    fh = figure; fh.Name = 'Weight'; simOut.figHandles{end+1} = fh;
+    plot(simOut.time, vecnorm(simOut.gravForce,2,2))
+    xlabel("Time [s]"); ylabel("Gravity force vector")
+    title("Gravity force vs time")
+    grid on
+    
+    fh = figure; fh.Name = 'ThrustForceEarth'; simOut.figHandles{end+1} = fh;
+    plot(simOut.time, vecnorm(simOut.thrustForceEarth,2,2))
+    xlabel("Time [s]"); ylabel("Thrust force Earth")
+    title("Thrust force Earth vs time")
+    grid on
+    
+    fh = figure; fh.Name = 'DragForce'; simOut.figHandles{end+1} = fh;
+    plot(simOut.time, vecnorm(simOut.dragForce,2,2))
+    xlabel("Time [s]"); ylabel("Drag force")
+    title("Drag force vs time")
+    grid on
+    
+    fh = figure; fh.Name = 'LiftForce'; simOut.figHandles{end+1} = fh;
+    plot(simOut.time, vecnorm(simOut.liftForce,2,2))
+    xlabel("Time [s]"); ylabel("Lift force vector")
+    title("Lift force vs time")
+    grid on
+    % End Random plots
 
     fprintf(fid, '── 6DoF RESULTS ─────────────────────────────\n');
     apogee_m  = max(simOut.pos(:,3)) - elev;
