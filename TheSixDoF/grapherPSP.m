@@ -38,6 +38,7 @@ plotY2 = NaN;
 plotX3 = NaN;
 plotY3 = NaN;
 legendNames = NaN;
+outputFolder = NaN;
 
 if ~isempty(varargin)
     for index = 1:2:length(varargin)
@@ -58,6 +59,9 @@ if ~isempty(varargin)
 
         elseif varargin{index} == "legendNames"
             legendNames = varargin{index+1};
+        
+        elseif varargin{index} == "outputFolder"
+            outputFolder = varargin{index+1};
         end
     end
 end
@@ -79,7 +83,7 @@ figAxes.XColor = lightColor;
 figAxes.GridColor = steel;
 figAxes.GridAlpha = 0.9;
 
- %exportgraphics(fig,sprintf("%s.png", figTitle),"Resolution",300,'BackgroundColor', background);
+%exportgraphics(fig,sprintf("%s.png", figTitle),"Resolution",300,'BackgroundColor', background);
 
 %% Optional Feature Addition
 if ~isnan (limMatrix)
@@ -96,4 +100,8 @@ if ~isnan(plotX2)
 
     l = legend(legendNames, 'location', 'best', 'TextColor', lightColor);
 %     l.Title.Color = 'red';
+end
+
+if ~isnan(outputFolder)
+    exportgraphics(fig, fullfile(outputFolder, strcat(figTitle, ".png")));
 end

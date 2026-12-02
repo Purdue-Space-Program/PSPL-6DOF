@@ -1,5 +1,6 @@
 r01p03
-Generated: 2026-11-17 20:42
+Generated: 2026-11-30 19:13
+Environment date: 2026-12-01 00:12:07
 
 ── GEOMETRY ─────────────────────────────────
   Total length : 6.9167 m  (272.31 in)
@@ -14,16 +15,16 @@ Generated: 2026-11-17 20:42
   Initial Izz               : 466.8588 kg·m²
   Burn time                 : 19.65 s
 
-  Full CoM/MoI time series → Outputs\r01p03_MassProps.csv
+  Full CoM/MoI time series → Outputs\r01p03\r01p03_MassProps.csv
 
 ── 6DoF RESULTS ─────────────────────────────
-  Apogee AGL     : 17228.6 m  (56524 ft)
-  Max velocity   : 613.37 m/s  (2012 ft/s)
-  Max Mach       : 1.943
-  Max-Q          : 120750.3 Pa  (17.51 psi)  (t = 19.60 s)
-  AoA at Max-Q   : 0.0085 deg
-  Accel at Max-Q Index: 37.4043 m/s^2
-  Accel at Max-Q Main: -0.0001 m/s^2
+  Apogee AGL     : 15270.8 m  (50101 ft)
+  Max velocity   : 615.70 m/s  (2020 ft/s)
+  Max Mach       : 1.912
+  Max-Q          : 122210.9 Pa  (17.73 psi)  (t = 19.60 s)
+  AoA at Max-Q   : 0.0117 deg
+  Accel at Max-Q Index: 37.3121 m/s^2
+  Accel at Max-Q Main: 0.0278 m/s^2
   MaxQ Index calc: 197
-  Air Density MaxQ: 0.6431
-  Mach vs time   → Outputs\r01p03_Mach.csv
+  Air Density MaxQ: 0.6459
+  Mach vs time   → Outputs\r01p03\r01p03_Mach.csv

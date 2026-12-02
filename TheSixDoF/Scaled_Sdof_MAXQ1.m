@@ -280,10 +280,14 @@ fprintf(fid, "\nVehicle Parameters:\nTotal Length: %.2f in\nTotal Mass: %.2f lbs
  writematrix([Lengths; Bending]', fullfile(outFolderDir, char(rocket.Name) + "_Bending.csv"));
  writematrix([FcLengths; Fc]', fullfile(outFolderDir, char(rocket.Name) + "_Axial.csv"));
 
-grapherPSP(1001, "Internal Shear Force Along Vehicle Length at Burnout", Lengths, Shear, "Distance from Aft [in]", "Shear Force [lbf]")
+% Internal Shear Force Along Vehicle Length at Burnout
+grapherPSP(1001, "ShearForceBurnout", Lengths, Shear, "Distance from Aft [in]", "Shear Force [lbf]", "outputFolder", outFolderDir)
 
-grapherPSP(1002, "Internal Bending Moment Along Vehicle Length at Burnout", Lengths, Bending, "Distance from Aft [in]", "Bending Moment [ft-lb]")
+% Internal Bending Moment Along Vehicle Length at Burnout
+grapherPSP(1002, "BendingMomentBurnout", Lengths, Bending, "Distance from Aft [in]", "Bending Moment [ft-lb]", "outputFolder", outFolderDir)
 
-grapherPSP(1003, "Axial Compressive Force Along Vehicle Length at Burnout", FcLengths, Fc, "Distance from Aft [in]", "Compressive Force [lbf]")
+% Axial Compressive Force Along Vehicle Length at Burnout
+grapherPSP(1003, "AxialForceBurnout", FcLengths, Fc, "Distance from Aft [in]", "Compressive Force [lbf]", "outputFolder", outFolderDir)
  
-grapherPSP(1004, "Mass Distribution Along Vehicle Length at Burnout", Lengths, aftZero, "Distance from Aft [in]", "Linear Density [lbs/in]")
+% Mass Distribution Along Vehicle Length at Burnout
+grapherPSP(1004, "MassDistribution", Lengths, aftZero, "Distance from Aft [in]", "Linear Density [lbs/in]", "outputFolder", outFolderDir)

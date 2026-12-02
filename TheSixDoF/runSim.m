@@ -48,6 +48,9 @@ if canRunSim
     env = Environment(35.3474, -117.8091);
     env.Elevation = 627.91;
     env.Date      = datetime('now', 'TimeZone', 'UTC');
+    % Select date format
+    % env.Date      = datetime(Y, M, D, H, MI, S, 'TimeZone', 'UTC');
+    % env.Date      = datetime(2026, 11, 17, 01, 46, 0, 'TimeZone', 'UTC');
     env = env.getLocalWeather();
     fprintf('  [Weather] Wind @ 3 km: %.1f m/s  |  Wind @ 10 km: %.1f m/s\n', ...
         norm(interp1(env.Wind(:,1), env.Wind(:,2:3),  3000, 'linear', 'extrap')), ...
@@ -72,7 +75,8 @@ outPath = fullfile(outFolderDir, char(rocket.Name) + ".txt");
 
 fid = fopen(outPath, 'w');
 fprintf(fid, '%s\n', rocket.Name);
-fprintf(fid, 'Generated: %s\n\n', datestr(now, 'yyyy-mm-dd HH:MM'));
+fprintf(fid, 'Generated: %s\n', datestr(now, 'yyyy-mm-dd HH:MM'));
+fprintf(fid, 'Environment date: %s\n\n', datestr(env.Date, 'yyyy-mm-dd HH:MM:SS'))
 
 fprintf(fid, '── GEOMETRY ─────────────────────────────────\n');
 fprintf(fid, '  Total length : %.4f m  (%.2f in)\n', rocket.TotalLength, rocket.TotalLength/0.0254);
@@ -89,7 +93,7 @@ if ~isempty(massProps)
     fprintf(fid, '  Burn time                 : %.2f s\n\n', burnTime);
 
     % Write full CoM/MoI time series to CSV
-    csvPath = fullfile(outDir, char(rocket.Name) + "_MassProps.csv");
+    csvPath = fullfile(outFolderDir, char(rocket.Name) + "_MassProps.csv");
     header = {'t_s','CoM_x_m','CoM_y_m','CoM_z_m','Ixx','Iyy','Izz'};
     data   = [massProps.CoM, massProps.MoI(:,2:4)];
     writematrix(data, csvPath);
@@ -115,10 +119,11 @@ if ~isempty(simOut)
     t_maxQ      = simOut.time(maxQIdx);
     accel_at_maxQ = vecnorm(simOut.accel(maxQIdx - 1,:));
     %maxqAccelBody = RotationMatrix(simOut.accel(maxQIdx - 1).', simOut.quat(maxQIdx - 1).', 0);
+    
     % Begin Random plots
-    disp("here");
-    disp([0 1 2]);
-    disp(simOut.quat(maxQIdx - 1));
+    % disp("here");
+    % disp([0 1 2]);
+    % disp(simOut.quat(maxQIdx - 1));
 
     simOut.accel_at_maxQ = accel_at_maxQ;
     fh = figure; fh.Name = 'AccelerationComponents'; simOut.figHandles{end+1} = fh;
@@ -169,6 +174,14 @@ if ~isempty(simOut)
     xlabel("Time [s]"); ylabel("Lift force vector")
     title("Lift force vs time")
     grid on
+
+    fh = figure; fh.Name = 'Wind'; simOut.figHandles{end+1} = fh;
+    windvel = norm(env.Wind(:,2:3)); % m/s
+    altitudes = env.Wind(:,1); % m
+    plot(windvel, altitudes)
+    xlabel("Wind Velocity [m/s]"); ylabel("Altitude [m]")
+    title("Altitude vs Wind Velocity")
+    grid on
     % End Random plots
 
     fprintf(fid, '── 6DoF RESULTS ─────────────────────────────\n');
@@ -185,7 +198,7 @@ if ~isempty(simOut)
     %fprintf(fid, '  Acceleration vector Max Q: [%g, %g, %g]\n', maxqAccelBody(1), maxqAccelBody(2), maxqAccelBody(3));
 
     % Write Mach vs time CSV
-    machCsvPath = fullfile(outDir, char(rocket.Name) + "_Mach.csv");
+    machCsvPath = fullfile(outFolderDir, char(rocket.Name) + "_Mach.csv");
     writematrix([simOut.time, simOut.mach], machCsvPath);
     fprintf(fid, '  Mach vs time   → %s\n', machCsvPath);
 else
