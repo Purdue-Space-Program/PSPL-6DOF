@@ -50,7 +50,7 @@ if canRunSim
     env.Date      = datetime('now', 'TimeZone', 'UTC');
     % Select date format
     % env.Date      = datetime(Y, M, D, H, MI, S, 'TimeZone', 'UTC');
-    % env.Date      = datetime(2026, 11, 17, 01, 46, 0, 'TimeZone', 'UTC');
+    env.Date      = datetime(2026, 11, 30, 01, 46, 0, 'TimeZone', 'UTC');
     env = env.getLocalWeather();
     fprintf('  [Weather] Wind @ 3 km: %.1f m/s  |  Wind @ 10 km: %.1f m/s\n', ...
         norm(interp1(env.Wind(:,1), env.Wind(:,2:3),  3000, 'linear', 'extrap')), ...
@@ -118,6 +118,9 @@ if ~isempty(simOut)
     simOut.aoa_at_maxQ = AoA_at_maxQ;
     t_maxQ      = simOut.time(maxQIdx);
     accel_at_maxQ = vecnorm(simOut.accel(maxQIdx - 1,:));
+    simOut.massProps = massProps;
+    simOut.maxQAltitude = simOut.pos(maxQIdx,3);
+
     %maxqAccelBody = RotationMatrix(simOut.accel(maxQIdx - 1).', simOut.quat(maxQIdx - 1).', 0);
     
     % Begin Random plots
@@ -176,11 +179,23 @@ if ~isempty(simOut)
     grid on
 
     fh = figure; fh.Name = 'Wind'; simOut.figHandles{end+1} = fh;
-    windvel = norm(env.Wind(:,2:3)); % m/s
+    windvel = vecnorm(env.Wind(:,2:3),2,2); % m/s
     altitudes = env.Wind(:,1); % m
     plot(windvel, altitudes)
     xlabel("Wind Velocity [m/s]"); ylabel("Altitude [m]")
     title("Altitude vs Wind Velocity")
+    grid on
+
+    fh = figure; fh.Name = 'TWR'; simOut.figHandles{end+1} = fh;
+    plot(simOut.time, vecnorm(simOut.thrustForceEarth,2,2) ./ abs(simOut.gravForce(:,3)))
+    xlabel("Time [s]"); ylabel("TWR")
+    title("TWR vs time")
+    grid on
+
+    fh = figure; fh.Name = 'Thrust'; simOut.figHandles{end+1} = fh;
+    plot(simOut.time, vecnorm(simOut.thrustForceEarth,2,2))
+    xlabel("Time [s]"); ylabel("Thrust [N]")
+    title("Thrust vs time")
     grid on
     % End Random plots
 
@@ -195,6 +210,8 @@ if ~isempty(simOut)
     fprintf(fid, '  Accel at Max-Q Main: %.4f m/s^2\n', simOut.maxqAccel);
     fprintf(fid, '  MaxQ Index calc: %.0f\n', maxQIdx);
     fprintf(fid, '  Air Density MaxQ: %.4f\n', rho_at_maxQ);
+    fprintf(fid, '  Altitude at MaxQ: %4f\n', simOut.maxQAltitude);
+    fprintf(fid, '  Wind at MaxQ: %4f\n', windvel(maxQIdx));
     %fprintf(fid, '  Acceleration vector Max Q: [%g, %g, %g]\n', maxqAccelBody(1), maxqAccelBody(2), maxqAccelBody(3));
 
     % Write Mach vs time CSV

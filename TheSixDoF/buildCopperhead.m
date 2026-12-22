@@ -1,4 +1,4 @@
-function rocket = buildCopperhead(cfg, propMasses, aeroPath)
+function [rocket, L, M] = buildCopperhead(cfg, propMasses, aeroPath)
 %BUILDCOPPERHEAD  Assemble a Copperhead rocket from a config struct.
 %
 %  cfg fields (all masses in lbm, lengths in inches):
@@ -76,6 +76,8 @@ M.inj        =  9.00  * LBM2KG;
 M.chamber    = cfg.chamber * LBM2KG;
 
 burnTime = (propMasses.lox + propMasses.ethanol) / cfg.totalMassFlow;
+%burnTime = 25; % [s]
+fprintf("Burn time: %g", burnTime);
 
 %% ── Rocket object ────────────────────────────────────────────────────────
 rocket = Rocket(cfg.name);

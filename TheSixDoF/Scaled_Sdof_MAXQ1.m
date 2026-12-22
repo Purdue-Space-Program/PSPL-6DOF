@@ -7,22 +7,26 @@ Copperhead;
 %% INPUTS 
 
 % VEHICLE DESIGN INPUTS
+LBM2KG = 0.45359237;
+IN2M   = 0.0254;
+LBF2N = 4.44822;
 
 % Airframe length and mass (discuss with Sishir Mahavadi)
-nose = [36, 20]; % [in, lbs]
-rec = [28.5, 15];
-heTube = [22.5, 16.3]; % [in, lbs]
-midAirframe = [19.5, 18]; % [in, lbs]
-LoxTnk = [cfgs(r).loxLen, cfgs(r).loxShellMass]; % [in, lbs]
-mid = [19.5, 18];
-FuelTnk = [cfgs(r).ethLen cfgs(r).ethShellMass]; % [in, lbs]  
-fincan = [39 60]; % [in, lbs]
+nose = [L.nose, M.nose] ./ [IN2M, LBM2KG]; % [in, lbs]
+rec = [L.recBay, M.recBay] ./ [IN2M, LBM2KG];
+heTube = [L.heBay, (M.heBay + M.copv)] ./ [IN2M, LBM2KG]; % [in, lbs]
+midAirframe = [L.upperAF, (M.upperAF + M.upperPlumb)] ./ [IN2M, LBM2KG]; % [in, lbs]
+LoxTnk = [cfgs(r).loxLen, cfgs(r).loxShellMass + cfgs(r).raceway/3]; % [in, lbs]
+mid = [L.midAF, (M.midAF + M.midFluids + M.midAvi + M.raceway/3)] ./ [IN2M, LBM2KG];
+FuelTnk = [cfgs(r).ethLen, cfgs(r).ethShellMass + cfgs(r).raceway/3]; % [in, lbs]  
+fincan = [L.lowerAF, (M.lowerAF + M.lowerPlumb + M.pumps)] ./ [IN2M, LBM2KG]; % [in, lbs]
 engine = [10, 35]; % [in, lbs]
 
 vehicleInputs = [nose; rec; heTube; midAirframe; LoxTnk; mid; FuelTnk; fincan; engine]; % [in, lbs]
 
 % Misc
 OD = 8.84; % [in]
+ID = 8.5; % [in]
 
 % Fins
 finNumber = 3; % Number of fins
@@ -38,7 +42,7 @@ loadedData = load('outputData.mat');
 simOut = loadedData.simOut;
 V = simOut.maxVel / 0.3048; % [ft/s]
 %V = 1.991e+03; % [ft/s] (velocity at max Q)
-velWind = 61;  %[mph] %(Max expected wind gust)
+velWind = 72;  %[mph] %(Max expected wind gust)
 %mach = 1.88; % [mach] (Mach number at max Q)
 mach = max(simOut.mach);   % [mach] (Mach number at max Q)
 
@@ -77,6 +81,7 @@ V = convvel(V, "ft/s", "m/s"); % [m/s] convert to m/s
 fprintf("Velocity m/s: %g\n", V)
 velWind = convvel(velWind, "mph", "m/s"); % [m/s] convert to m/s
 OD = convlength(OD, "in", "m"); % [m] convert to m
+ID = convlength(ID, "in", "m"); % [m] convert to m
 
 a = convacc(a, "G's", "m/s^2"); %  % [m/s^2] convert to m/s
 Thrust = convforce(Thrust, "lbf", "N"); % [N] convert to N
@@ -133,6 +138,8 @@ Lfins = Q * S * AOA * dCLfins; %[N] (Normal force on fins)
 % Center of mass
 COMaft = sum(aftZero .* Lengths) / totMass; % [m] from nose 
 COMnose =  totLen - COMaft; % [m,] (From aft)
+%COMaft = simOut.massProps.CoM(end,2); % [m] from nose
+%COMnose = rocket.TotalLength - COMaft; % [m] (From aft)
 
 %Center of Pressure
 %CPnose = ((dCLnose * cpNose) + ((finCPNose) * dCLfins)) / (dCLfins + dCLnose); % [in] Center of pressure (from nose)
@@ -155,6 +162,10 @@ Shear(round((totLen-cpNose) / elemLen):end) = Shear(round((totLen-cpNose) / elem
 %% Bending
 
 Bending = cumsum(Shear) * elemLen; % [N m] Bending moment is the integral of shear,
+
+%% PEQ
+I_peq = pi/64*(OD^4-ID^4); % Area moment of inertia hollow circle [m^4]
+peq = (Fc/(pi/4*(OD^2-ID^2)) + Bending(round(vehicleInputs(end,1) / elemLen):end)*(OD/2)/I_peq) * (pi/4*(OD^2-ID^2)); % [N] 
 
 % %% Torque + Roll Rate
 % 
@@ -222,6 +233,7 @@ Lengths = convlength(Lengths, "m", "in"); % [in]
 FcLengths = convlength(FcLengths, "m", "in"); % [in]
 Bending =  convforce(convlength(Bending, "m", "ft"), "N", "lbf"); % [lbf]
 aftZero =  convlength(convforce(aftZero, "N", "lbf"), "m", "in"); % [lb/in]
+peq = (peq / LBF2N); % [LBF]
 
 cpFinsX = convlength(cpFinsX, "m", "in"); % [in]
 cpFinsY = convlength(cpFinsY, "m", "in"); % [in]
@@ -290,4 +302,9 @@ grapherPSP(1002, "BendingMomentBurnout", Lengths, Bending, "Distance from Aft [i
 grapherPSP(1003, "AxialForceBurnout", FcLengths, Fc, "Distance from Aft [in]", "Compressive Force [lbf]", "outputFolder", outFolderDir)
  
 % Mass Distribution Along Vehicle Length at Burnout
-grapherPSP(1004, "MassDistribution", Lengths, aftZero, "Distance from Aft [in]", "Linear Density [lbs/in]", "outputFolder", outFolderDir)
+grapherPSP(1004, "MassDistribution", Lengths, aftZero, "Distance from Aft [in]", "Linear Density [lbs/in]", "plotX2", [COMnose, COMnose], "plotY2", [0, 1.4], "legendNames", ["Mass distribution", "Center of Mass"], "outputFolder", outFolderDir)
+
+% PEQ Along Vehicle Length at Burnout, Truncated Lengths to exclude Engine
+grapherPSP(1005, "PEQ", FcLengths, peq, "Distance from Aft [in]", "PEQ [lbf]", "outputFolder", outFolderDir)
+
+save('peqNormal.mat', 'peq')

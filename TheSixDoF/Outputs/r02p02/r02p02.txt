@@ -1,6 +1,6 @@
 r02p02
-Generated: 2026-11-30 20:45
-Environment date: 2026-12-01 01:45:00
+Generated: 2026-12-01 19:40
+Environment date: 2026-12-02 00:39:58
 
 ── GEOMETRY ─────────────────────────────────
   Total length : 6.9167 m  (272.31 in)
@@ -18,13 +18,13 @@ Environment date: 2026-12-01 01:45:00
   Full CoM/MoI time series → Outputs\r02p02\r02p02_MassProps.csv
 
 ── 6DoF RESULTS ─────────────────────────────
-  Apogee AGL     : 15489.6 m  (50819 ft)
-  Max velocity   : 628.56 m/s  (2062 ft/s)
-  Max Mach       : 1.963
-  Max-Q          : 122304.7 Pa  (17.74 psi)  (t = 20.80 s)
-  AoA at Max-Q   : 0.0022 deg
-  Accel at Max-Q Index: 37.0704 m/s^2
-  Accel at Max-Q Main: 0.0229 m/s^2
+  Apogee AGL     : 18769.8 m  (61581 ft)
+  Max velocity   : 631.95 m/s  (2073 ft/s)
+  Max Mach       : 2.012
+  Max-Q          : 118988.7 Pa  (17.26 psi)  (t = 20.80 s)
+  AoA at Max-Q   : 0.0007 deg
+  Accel at Max-Q Index: 37.8917 m/s^2
+  Accel at Max-Q Main: -1.5125 m/s^2
   MaxQ Index calc: 209
-  Air Density MaxQ: 0.6191
+  Air Density MaxQ: 0.5959
   Mach vs time   → Outputs\r02p02\r02p02_Mach.csv

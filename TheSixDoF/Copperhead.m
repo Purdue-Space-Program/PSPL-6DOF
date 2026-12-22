@@ -135,8 +135,8 @@ propMasses(5).lox     = 84.50 * LBM2KG;   propMasses(5).ethanol = 64.30 * LBM2KG
 %% ── Build and run ────────────────────────────────────────────────────────
 % Set RUN to a scalar to run one config, or a vector to run multiple.
 % Config 5 (r01p01) is the baseline — excluded by default.
-RUN = 4;
+RUN = 2;
 for r = RUN
-    rocket = buildCopperhead(cfgs(r), propMasses(r), aeroPaths{r});
+    [rocket, L, M] = buildCopperhead(cfgs(r), propMasses(r), aeroPaths{r});
     runSim(rocket, aeroPaths{r});
 end
